@@ -136,3 +136,7 @@ skills.
 
 ## Tags
 #books #ebooks #opds #reading #epub #standardebooks #commonreading #provider
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
