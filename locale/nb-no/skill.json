@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-opds-books.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-opds-books",
+  "package_name": "ovos-skill-opds-books",
+  "pip_spec": "ovos-skill-opds-books",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "OPDS-bøker",
+  "description": "Leser bøker høyt fra e-bokkataloger - hvilken som helst OPDS-katalog, eller en strøm med bøker som Standard Ebooks' nye utgivelser.",
+  "examples": [
+    "les boka ...",
+    "les en bok"
+  ],
+  "tags": [
+    "books",
+    "reading",
+    "opds",
+    "ebooks",
+    "provider",
+    "common reading"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-opds-books/main/icon.png"
+}
