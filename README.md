@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#2E8B6E' width='50' height='50' style='vertical-align:bottom'/> OPDS Books
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-opds-books/main/icon.png' card_color='#2E8B6E' width='50' height='50' style='vertical-align:bottom'/> OPDS Books
 
 Reads books aloud from e-book catalogs: any [OPDS](https://opds.io) catalog (OPDS 1 or 2), or a plain Atom/RSS feed
 of books, such as [Standard Ebooks](https://standardebooks.org)' new releases.
