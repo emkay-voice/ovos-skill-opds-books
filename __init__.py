@@ -110,7 +110,7 @@ def _read_voc(path):
         if m:
             phrases += [" ".join(f"{m.group(1)}{alt}{m.group(3)}".split()) for alt in m.group(2).split("|")]
         else:
-            phrases += [alt.strip() for alt in line.split("|") if alt.strip()]
+            phrases.append(line)
     return phrases
 
 
