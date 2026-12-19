@@ -1,0 +1,63 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.common_reading.fetch_content.response:
+    when: answers with the text of the chosen item, in paragraphs
+    data: '{paragraphs}'
+  ovos.common_reading.pong:
+    when: answers common reading's ping – this provider is here
+    data: '{skill_id}'
+  ovos.common_reading.search.response:
+    when: answers a common-reading search with what this provider has
+    data: '{author, confidence, content_id, image, machine_translated, skill_id, source, title}'
+  ovos.common_reading.vocabulary:
+    when: announces the words its collections can be asked for by – at start, and when asked
+    data: '{remove, skill_id}'
+  ovos.opds.catalogs.add.response:
+    when: answers ovos.opds.catalogs.add
+    data: '{error}'
+  ovos.opds.catalogs.every.response:
+    when: answers ovos.opds.catalogs.every
+    data: '{error}'
+  ovos.opds.catalogs.list.response:
+    when: answers ovos.opds.catalogs.list
+  ovos.opds.catalogs.refresh.response:
+    when: answers ovos.opds.catalogs.refresh
+  ovos.opds.catalogs.remove.response:
+    when: answers ovos.opds.catalogs.remove
+  ovos.opds.catalogs.set.response:
+    when: answers ovos.opds.catalogs.set
+listens:
+  ovos.common_reading.fetch_content.{self.skill_id}:
+    does: fetches the text of the chosen item
+  ovos.common_reading.ping:
+    does: answers with ovos.common_reading.pong
+  ovos.common_reading.search:
+    does: searches its collection for what was asked to be read
+  ovos.common_reading.vocabulary.get:
+    does: announces the words its collections can be asked for by
+  ovos.opds.catalogs.add:
+    does: 'control panel: adds a catalog'
+    data: 'url, name, username, password, language: one catalog, which changes the one with the same url'
+    reply: as set, or error
+  ovos.opds.catalogs.every:
+    does: 'control panel: sets how often the catalogs are read again (1 hour to 30 days)'
+    data: refresh_hours
+    reply: as set, or error
+  ovos.opds.catalogs.list:
+    does: 'control panel: lists the OPDS catalogs and how far each has been read'
+    reply: catalogs (url, name, title, username, login, language, books, fetched, retry_after, error, shown, state;
+      never a password), refresh_hours, refreshing
+  ovos.opds.catalogs.refresh:
+    does: 'control panel: reads the catalogs again, in the background'
+    reply: as list; the catalogs are read in the background
+  ovos.opds.catalogs.remove:
+    does: 'control panel: removes a catalog'
+    data: url
+    reply: as set
+  ovos.opds.catalogs.set:
+    does: 'control panel: saves the catalogs and starts reading them'
+    data: catalogs (url, name, username, password, language; a password of null keeps the one it had), optional
+      refresh_hours
+    reply: as list, after saving them and starting to read them
