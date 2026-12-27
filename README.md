@@ -85,6 +85,37 @@ needs the panel's access token. The page is described in `controlpanel.json`, wi
 | `ovos.opds.catalogs.remove` | `url` | as `set` |
 | `ovos.opds.catalogs.every` | `refresh_hours` | as `set`, or `error` |
 
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-opds-books.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `refresh_hours` | `24` | Read the catalogs again this often, in hours |
+| `catalogs` | `[{"url": "https://standardebooks.org/feeds/atom/new-releases", "name": "Standard Ebooks"}]` | The catalogs: each with its `url`, and if you like `name`, `username`, `password` and `language`. Your list replaces the one that is there |
+
+For example, a library of your own, with a login, beside Standard Ebooks:
+
+```json
+{
+  "catalogs": [
+    {
+      "url": "https://standardebooks.org/feeds/atom/new-releases",
+      "name": "Standard Ebooks"
+    },
+    {
+      "url": "https://books.example.com/opds",
+      "name": "My library",
+      "username": "me",
+      "password": "YOUR-PASSWORD"
+    }
+  ]
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep
+the rest. Changes work at once.
+
 ## Being polite to catalogs
 
 - `robots.txt` is honoured when the skill reads a catalog on its own. A book someone asks to hear is fetched
